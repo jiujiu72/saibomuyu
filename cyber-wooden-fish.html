@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>赛博朋克电子木鱼</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
-        
         * {
             margin: 0;
             padding: 0;
@@ -14,16 +15,23 @@
             user-select: none;
         }
 
-        body {
-            font-family: 'Orbitron', monospace;
+        html, body {
+            width: 100%;
+            height: 100%;
             overflow: hidden;
+        }
+
+        body {
+            font-family: 'Orbitron', 'Courier New', monospace;
             cursor: pointer;
         }
 
         .container {
             width: 100vw;
             height: 100vh;
-            position: relative;
+            position: fixed;
+            top: 0;
+            left: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -76,38 +84,45 @@
 
         .merit-display {
             position: absolute;
-            top: 8%;
+            top: 6%;
             text-align: center;
             z-index: 10;
+            width: 100%;
         }
 
-        .merit-label {
-            font-size: clamp(14px, 2vw, 20px);
+        .merit-main-label {
+            font-size: clamp(12px, 1.8vw, 18px);
             color: #00ffff;
-            text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
-            letter-spacing: 4px;
-            margin-bottom: 10px;
-            animation: labelPulse 2s ease-in-out infinite;
+            text-shadow: 0 0 8px #00ffff;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+            opacity: 0.8;
         }
 
-        @keyframes labelPulse {
-            0%, 100% { opacity: 0.8; }
-            50% { opacity: 1; }
-        }
-
-        .merit-number {
-            font-size: clamp(40px, 10vw, 80px);
+        .merit-total {
+            font-size: clamp(32px, 8vw, 60px);
             font-weight: 900;
             color: #fff;
             text-shadow: 
                 0 0 10px #ff00ff,
                 0 0 20px #ff00ff,
                 0 0 40px #ff00ff,
-                0 0 80px #ff00ff,
-                2px 2px 0 #00ffff,
-                -2px -2px 0 #ff00ff;
+                2px 2px 0 #00ffff;
             animation: numberGlow 1.5s ease-in-out infinite alternate;
             min-height: 1.2em;
+        }
+
+        .merit-current {
+            margin-top: 8px;
+            font-size: clamp(14px, 2.5vw, 22px);
+            color: #39ff14;
+            text-shadow: 0 0 10px #39ff14;
+            letter-spacing: 1px;
+        }
+
+        .merit-current span {
+            font-weight: 700;
+            font-size: clamp(18px, 3vw, 28px);
         }
 
         @keyframes numberGlow {
@@ -129,7 +144,7 @@
 
         .fish-selector {
             position: absolute;
-            top: 25%;
+            top: 22%;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -141,7 +156,7 @@
             width: 50px;
             height: 50px;
             border-radius: 50%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.6);
             border: 2px solid rgba(0, 255, 255, 0.5);
             color: #00ffff;
             font-size: 24px;
@@ -151,30 +166,44 @@
             cursor: pointer;
             transition: all 0.3s ease;
             z-index: 100;
+            flex-shrink: 0;
         }
 
         .nav-btn:hover {
             background: rgba(0, 255, 255, 0.2);
             border-color: #00ffff;
             box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+
+        .fish-name-container {
+            min-width: 160px;
+            text-align: center;
         }
 
         .fish-name {
             font-size: clamp(14px, 3vw, 24px);
             color: #fff;
             text-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
-            min-width: 150px;
-            text-align: center;
             letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .fish-index {
+            font-size: clamp(10px, 1.5vw, 14px);
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 4px;
         }
 
         .wooden-fish-container {
-            position: relative;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -40%);
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 5;
-            margin-top: 5%;
         }
 
         .wooden-fish {
@@ -195,50 +224,102 @@
             100% { transform: scale(1) rotate(0deg); }
         }
 
-        .fish-body {
+        .fish-shape {
             width: 100%;
             height: 100%;
             position: relative;
-            border-radius: 50%;
             overflow: hidden;
             transition: all 0.5s ease;
         }
 
-        .fish-style-cyber .fish-body {
-            background: linear-gradient(145deg, #2a0050 0%, #1a0030 50%, #0d0020 100%);
-            border: 4px solid;
-            border-image: linear-gradient(45deg, #ff00ff, #00ffff, #39ff14, #ff00ff) 1;
-            box-shadow: 
-                0 0 30px rgba(255, 0, 255, 0.5),
-                0 0 60px rgba(0, 255, 255, 0.3),
-                inset 0 0 40px rgba(0, 255, 255, 0.1),
-                inset 0 0 80px rgba(255, 0, 255, 0.05);
+        .shape-cyber .fish-shape {
+            border-radius: 50%;
+            background: 
+                conic-gradient(from 0deg, #ff00ff, #00ffff, #39ff14, #ff00ff);
+            padding: 4px;
+            animation: cyberRotate 10s linear infinite;
         }
 
-        .fish-style-cyber .fish-inner {
+        .shape-cyber .fish-inner-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #2a0050 0%, #1a0030 50%, #0d0020 100%);
+            position: relative;
+            animation: cyberRotateReverse 10s linear infinite;
+        }
+
+        @keyframes cyberRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes cyberRotateReverse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        .shape-cyber .cyber-lines {
             position: absolute;
-            top: 10%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .shape-cyber .cyber-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.5), transparent);
+            animation: cyberLinePulse 2s ease-in-out infinite;
+        }
+
+        .shape-cyber .cyber-line:nth-child(1) {
+            top: 25%;
             left: 10%;
             width: 80%;
-            height: 80%;
-            border-radius: 50%;
-            border: 2px solid rgba(0, 255, 255, 0.3);
+            height: 2px;
         }
 
-        .fish-style-cyber .fish-core {
+        .shape-cyber .cyber-line:nth-child(2) {
+            top: 50%;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            animation-delay: 0.5s;
+        }
+
+        .shape-cyber .cyber-line:nth-child(3) {
+            top: 75%;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            animation-delay: 1s;
+        }
+
+        @keyframes cyberLinePulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        .shape-cyber .fish-core {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 45%;
-            height: 45%;
+            width: 40%;
+            height: 40%;
             border-radius: 50%;
-            background: linear-gradient(135deg, #39ff14 0%, #00ffff 50%, #ff00ff 100%);
-            box-shadow: 0 0 30px #39ff14, 0 0 60px #00ffff, 0 0 90px #ff00ff;
-            animation: coreRotate 4s linear infinite;
+            background: 
+                radial-gradient(circle, #fff 0%, #39ff14 30%, #00ffff 60%, #ff00ff 100%);
+            box-shadow: 
+                0 0 30px #39ff14,
+                0 0 60px #00ffff,
+                0 0 90px #ff00ff;
+            animation: cyberCorePulse 1.5s ease-in-out infinite;
         }
 
-        .fish-style-cyber .fish-core::after {
+        .shape-cyber .fish-core::after {
             content: '佛';
             position: absolute;
             top: 50%;
@@ -246,257 +327,732 @@
             transform: translate(-50%, -50%);
             font-size: clamp(28px, 7vw, 50px);
             font-weight: 900;
-            color: rgba(10, 0, 21, 0.9);
+            color: #0a0015;
         }
 
-        .fish-style-traditional .fish-body {
-            background: linear-gradient(145deg, #8B4513 0%, #654321 50%, #3d2314 100%);
-            border: 4px solid #d4a574;
+        @keyframes cyberCorePulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 30px #39ff14, 0 0 60px #00ffff; }
+            50% { transform: translate(-50%, -50%) scale(1.15); box-shadow: 0 0 50px #ff00ff, 0 0 100px #39ff14; }
+        }
+
+        .shape-traditional .fish-shape {
+            position: relative;
+        }
+
+        .shape-traditional .fish-body-outer {
+            width: 100%;
+            height: 100%;
+            border-radius: 45% 45% 50% 50%;
+            background: 
+                linear-gradient(145deg, #a0522d 0%, #8B4513 30%, #654321 70%, #3d2314 100%);
+            border: 3px solid #d4a574;
             box-shadow: 
-                0 0 30px rgba(212, 165, 116, 0.5),
-                inset 0 0 40px rgba(0, 0, 0, 0.3),
-                inset 0 0 80px rgba(139, 69, 19, 0.2);
+                0 0 20px rgba(212, 165, 116, 0.4),
+                inset 0 0 40px rgba(0, 0, 0, 0.3);
+            position: relative;
         }
 
-        .fish-style-traditional .fish-inner {
+        .shape-traditional .fish-wood-grain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 8px,
+                    rgba(139, 69, 19, 0.3) 8px,
+                    rgba(139, 69, 19, 0.3) 10px
+                );
+            opacity: 0.6;
+        }
+
+        .shape-traditional .fish-head {
             position: absolute;
             top: 15%;
-            left: 15%;
-            width: 70%;
-            height: 70%;
-            border-radius: 50%;
-            background: radial-gradient(circle, #d4a574 0%, #8B4513 100%);
-            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.4);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 30%;
+            background: 
+                radial-gradient(ellipse at center, #d4a574 0%, #8B4513 100%);
+            border-radius: 50% 50% 40% 40%;
+            border: 2px solid #654321;
         }
 
-        .fish-style-traditional .fish-core {
+        .shape-traditional .fish-eye {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 40%;
+            top: 30%;
+            width: 20%;
             height: 40%;
+            background: radial-gradient(circle at 30% 30%, #fff 0%, #000 40%, #1a1a1a 100%);
             border-radius: 50%;
-            background: radial-gradient(circle, #ffd700 0%, #b8860b 100%);
-            box-shadow: 0 0 20px #ffd700;
+            border: 2px solid #3d2314;
         }
 
-        .fish-style-traditional .fish-core::after {
-            content: '禅';
+        .shape-traditional .fish-eye.left {
+            left: 15%;
+        }
+
+        .shape-traditional .fish-eye.right {
+            right: 15%;
+        }
+
+        .shape-traditional .fish-mouth {
             position: absolute;
-            top: 50%;
+            bottom: 20%;
             left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: clamp(26px, 6vw, 45px);
+            transform: translateX(-50%);
+            width: 35%;
+            height: 15%;
+            background: #2a1508;
+            border-radius: 0 0 50% 50%;
+            border: 2px solid #1a0f0a;
+        }
+
+        .shape-traditional .fish-core {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25%;
+            height: 20%;
+            background: 
+                linear-gradient(135deg, #ffd700 0%, #b8860b 50%, #8B6914 100%);
+            border-radius: 3px;
+            box-shadow: 0 0 15px #ffd700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shape-traditional .fish-core::after {
+            content: '禅';
+            font-size: clamp(14px, 3vw, 24px);
             font-weight: 900;
             color: #3d2314;
         }
 
-        .fish-style-neon-green .fish-body {
-            background: linear-gradient(145deg, #002000 0%, #004000 50%, #001000 100%);
-            border: 4px solid #39ff14;
-            box-shadow: 
-                0 0 30px rgba(57, 255, 20, 0.6),
-                0 0 60px rgba(57, 255, 20, 0.3),
-                inset 0 0 40px rgba(57, 255, 20, 0.1);
+        .shape-neon-green .fish-shape {
+            width: 100%;
+            height: 100%;
+            position: relative;
         }
 
-        .fish-style-neon-green .fish-inner {
+        .shape-neon-green .hexagon-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            animation: hexRotate 15s linear infinite;
+        }
+
+        @keyframes hexRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .shape-neon-green .hexagon-outer {
             position: absolute;
-            top: 10%;
+            top: 5%;
+            left: 5%;
+            width: 90%;
+            height: 90%;
+            background: #39ff14;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            box-shadow: 
+                0 0 40px #39ff14,
+                0 0 80px #00ff00,
+                inset 0 0 30px rgba(0, 255, 0, 0.5);
+            animation: hexPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes hexPulse {
+            0%, 100% { 
+                box-shadow: 0 0 40px #39ff14, 0 0 80px #00ff00;
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 60px #adff2f, 0 0 120px #39ff14;
+                transform: scale(1.03);
+            }
+        }
+
+        .shape-neon-green .hexagon-inner {
+            position: absolute;
+            top: 12%;
+            left: 12%;
+            width: 76%;
+            height: 76%;
+            background: linear-gradient(145deg, #002000 0%, #004000 50%, #001000 100%);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            animation: hexRotateReverse 15s linear infinite;
+        }
+
+        @keyframes hexRotateReverse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        .shape-neon-green .energy-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .shape-neon-green .energy-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, #39ff14, transparent);
+            height: 2px;
+            animation: energyFlow 1.5s ease-in-out infinite;
+        }
+
+        .shape-neon-green .energy-line:nth-child(1) {
+            top: 20%;
             left: 10%;
             width: 80%;
-            height: 80%;
-            border-radius: 50%;
-            border: 3px solid rgba(57, 255, 20, 0.4);
+            animation-delay: 0s;
         }
 
-        .fish-style-neon-green .fish-core {
+        .shape-neon-green .energy-line:nth-child(2) {
+            top: 40%;
+            left: 15%;
+            width: 70%;
+            animation-delay: 0.3s;
+        }
+
+        .shape-neon-green .energy-line:nth-child(3) {
+            top: 60%;
+            left: 20%;
+            width: 60%;
+            animation-delay: 0.6s;
+        }
+
+        .shape-neon-green .energy-line:nth-child(4) {
+            top: 80%;
+            left: 25%;
+            width: 50%;
+            animation-delay: 0.9s;
+        }
+
+        @keyframes energyFlow {
+            0% { opacity: 0; transform: translateX(-50%); }
+            50% { opacity: 1; transform: translateX(0); }
+            100% { opacity: 0; transform: translateX(50%); }
+        }
+
+        .shape-neon-green .fish-core {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 50%;
-            height: 50%;
-            border-radius: 50%;
-            background: radial-gradient(circle, #adff2f 0%, #39ff14 50%, #008000 100%);
+            width: 35%;
+            height: 35%;
+            background: 
+                radial-gradient(circle, #fff 0%, #adff2f 30%, #39ff14 60%, #008000 100%);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
             box-shadow: 0 0 40px #39ff14, 0 0 80px #adff2f;
-            animation: corePulse 1.5s ease-in-out infinite;
+            animation: leafPulse 1.2s ease-in-out infinite;
         }
 
-        .fish-style-neon-green .fish-core::after {
+        @keyframes leafPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+            50% { transform: translate(-50%, -50%) scale(1.2) rotate(180deg); }
+        }
+
+        .shape-neon-green .fish-core::after {
             content: '生';
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: clamp(30px, 8vw, 55px);
+            font-size: clamp(22px, 5vw, 40px);
             font-weight: 900;
             color: #001000;
         }
 
-        .fish-style-crystal .fish-body {
-            background: linear-gradient(145deg, #1a3a4a 0%, #0d2530 50%, #051520 100%);
-            border: 4px solid #00d4ff;
-            box-shadow: 
-                0 0 30px rgba(0, 212, 255, 0.5),
-                0 0 60px rgba(0, 212, 255, 0.2),
-                inset 0 0 60px rgba(0, 212, 255, 0.1);
+        .shape-crystal .fish-shape {
+            width: 100%;
+            height: 100%;
+            position: relative;
         }
 
-        .fish-style-crystal .fish-inner {
+        .shape-crystal .crystal-outer {
             position: absolute;
-            top: 5%;
-            left: 5%;
-            width: 90%;
-            height: 90%;
-            border-radius: 50%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             background: 
-                linear-gradient(45deg, transparent 40%, rgba(0, 212, 255, 0.2) 50%, transparent 60%),
-                linear-gradient(-45deg, transparent 40%, rgba(255, 255, 255, 0.1) 50%, transparent 60%);
+                linear-gradient(135deg, rgba(224, 255, 255, 0.8) 0%, rgba(0, 212, 255, 0.6) 50%, rgba(65, 105, 225, 0.8) 100%);
+            clip-path: polygon(
+                50% 0%, 
+                80% 15%, 
+                100% 40%, 
+                90% 70%, 
+                70% 100%, 
+                30% 100%, 
+                10% 70%, 
+                0% 40%, 
+                20% 15%
+            );
+            box-shadow: 
+                0 0 50px rgba(0, 212, 255, 0.6),
+                0 0 100px rgba(65, 105, 225, 0.4),
+                inset 0 0 60px rgba(255, 255, 255, 0.5);
+            animation: crystalFloat 3s ease-in-out infinite;
         }
 
-        .fish-style-crystal .fish-core {
+        @keyframes crystalFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .shape-crystal .crystal-inner {
+            position: absolute;
+            top: 15%;
+            left: 15%;
+            width: 70%;
+            height: 70%;
+            background: 
+                linear-gradient(145deg, rgba(0, 20, 40, 0.9) 0%, rgba(0, 40, 60, 0.9) 50%, rgba(0, 30, 50, 0.9) 100%);
+            clip-path: polygon(
+                50% 5%, 
+                75% 18%, 
+                90% 40%, 
+                82% 68%, 
+                65% 90%, 
+                35% 90%, 
+                18% 68%, 
+                10% 40%, 
+                25% 18%
+            );
+        }
+
+        .shape-crystal .refraction-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .shape-crystal .refraction-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            height: 2px;
+            animation: refractionMove 4s ease-in-out infinite;
+        }
+
+        .shape-crystal .refraction-line:nth-child(1) {
+            top: 20%;
+            left: -100%;
+            width: 60%;
+            transform: rotate(30deg);
+        }
+
+        .shape-crystal .refraction-line:nth-child(2) {
+            top: 40%;
+            right: -100%;
+            width: 50%;
+            transform: rotate(-20deg);
+            animation-delay: 1s;
+        }
+
+        .shape-crystal .refraction-line:nth-child(3) {
+            top: 60%;
+            left: -100%;
+            width: 40%;
+            transform: rotate(15deg);
+            animation-delay: 2s;
+        }
+
+        @keyframes refractionMove {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(200%) rotate(30deg); }
+        }
+
+        .shape-crystal .fish-core {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 45%;
-            height: 45%;
-            background: linear-gradient(135deg, #e0ffff 0%, #00d4ff 50%, #0080ff 100%);
-            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-            box-shadow: 0 0 30px #00d4ff, 0 0 60px #0080ff;
-            animation: crystalRotate 5s linear infinite;
+            width: 30%;
+            height: 30%;
+            background: 
+                linear-gradient(135deg, #fff 0%, #e0ffff 30%, #00d4ff 60%, #4169e1 100%);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            box-shadow: 
+                0 0 30px #00d4ff,
+                0 0 60px #4169e1,
+                0 0 90px rgba(0, 212, 255, 0.5);
+            animation: diamondSpin 5s linear infinite;
         }
 
-        .fish-style-crystal .fish-core::after {
+        @keyframes diamondSpin {
+            0% { transform: translate(-50%, -50%) rotateY(0deg); }
+            100% { transform: translate(-50%, -50%) rotateY(360deg); }
+        }
+
+        .shape-crystal .fish-core::after {
             content: '晶';
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: clamp(28px, 7vw, 50px);
+            font-size: clamp(20px, 4.5vw, 36px);
             font-weight: 900;
             color: #002040;
         }
 
-        .fish-style-fire .fish-body {
-            background: linear-gradient(145deg, #4a1000 0%, #2a0500 50%, #1a0200 100%);
-            border: 4px solid #ff4500;
-            box-shadow: 
-                0 0 40px rgba(255, 69, 0, 0.6),
-                0 0 80px rgba(255, 100, 0, 0.3),
-                inset 0 0 60px rgba(255, 0, 0, 0.2);
-            animation: fireGlow 1s ease-in-out infinite alternate;
+        .shape-fire .fish-shape {
+            width: 100%;
+            height: 100%;
+            position: relative;
         }
 
-        @keyframes fireGlow {
-            0% { box-shadow: 0 0 40px rgba(255, 69, 0, 0.6), 0 0 80px rgba(255, 100, 0, 0.3); }
-            100% { box-shadow: 0 0 60px rgba(255, 100, 0, 0.8), 0 0 120px rgba(255, 150, 0, 0.4); }
-        }
-
-        .fish-style-fire .fish-inner {
+        .shape-fire .fire-ball {
             position: absolute;
             top: 10%;
             left: 10%;
             width: 80%;
             height: 80%;
+            background: 
+                radial-gradient(circle at 50% 60%, 
+                    #fff 0%, 
+                    #ffff00 15%, 
+                    #ff8c00 35%, 
+                    #ff4500 55%, 
+                    #8b0000 80%, 
+                    #4a0000 100%
+                );
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 
+                0 0 60px #ff4500,
+                0 0 120px #ff8c00,
+                0 0 180px rgba(255, 69, 0, 0.5),
+                inset 0 0 80px rgba(255, 255, 0, 0.8);
+            animation: firePulse 0.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes firePulse {
+            0% { 
+                transform: scale(1);
+                box-shadow: 0 0 60px #ff4500, 0 0 120px #ff8c00;
+            }
+            100% { 
+                transform: scale(1.05);
+                box-shadow: 0 0 90px #ff8c00, 0 0 180px #ff4500;
+            }
+        }
+
+        .shape-fire .flames {
+            position: absolute;
+            top: -15%;
+            left: 20%;
+            width: 60%;
+            height: 40%;
+            pointer-events: none;
+        }
+
+        .shape-fire .flame {
+            position: absolute;
+            bottom: 0;
+            background: 
+                linear-gradient(to top, #ff4500, #ff8c00, #ffff00, #fff);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flameFlicker 0.5s ease-in-out infinite alternate;
+        }
+
+        .shape-fire .flame:nth-child(1) {
+            left: 10%;
+            width: 25%;
+            height: 80%;
+            animation-delay: 0s;
+        }
+
+        .shape-fire .flame:nth-child(2) {
+            left: 38%;
+            width: 30%;
+            height: 100%;
+            animation-delay: 0.2s;
+        }
+
+        .shape-fire .flame:nth-child(3) {
+            right: 10%;
+            width: 25%;
+            height: 70%;
+            animation-delay: 0.4s;
+        }
+
+        @keyframes flameFlicker {
+            0% { 
+                transform: scaleY(1) translateX(0);
+                opacity: 0.9;
+            }
+            100% { 
+                transform: scaleY(1.15) translateX(5px);
+                opacity: 1;
+            }
+        }
+
+        .shape-fire .ember-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        .shape-fire .ember {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #ffff00;
             border-radius: 50%;
-            background: radial-gradient(circle at 50% 60%, #ffff00 0%, #ff8c00 30%, #ff4500 60%, transparent 100%);
-            animation: fireFlicker 0.3s ease-in-out infinite alternate;
+            box-shadow: 0 0 10px #ff8c00;
+            animation: emberFloat 2s ease-out infinite;
         }
 
-        @keyframes fireFlicker {
-            0% { transform: scale(1); opacity: 0.9; }
-            100% { transform: scale(1.05); opacity: 1; }
+        @keyframes emberFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-80px) translateX(20px) scale(0);
+            }
         }
 
-        .fish-style-fire .fish-core {
+        .shape-fire .fish-core {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 40%;
-            height: 40%;
+            width: 35%;
+            height: 35%;
+            background: 
+                radial-gradient(circle, #fff 0%, #ffff00 40%, #ff8c00 70%, #ff4500 100%);
             border-radius: 50%;
-            background: radial-gradient(circle, #fff 0%, #ffff00 50%, #ff8c00 100%);
-            box-shadow: 0 0 30px #ffff00, 0 0 60px #ff8c00;
+            box-shadow: 
+                0 0 40px #ffff00,
+                0 0 80px #ff8c00,
+                0 0 120px #ff4500;
+            animation: coreFirePulse 0.6s ease-in-out infinite alternate;
         }
 
-        .fish-style-fire .fish-core::after {
+        @keyframes coreFirePulse {
+            0% { 
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 40px #ffff00, 0 0 80px #ff8c00;
+            }
+            100% { 
+                transform: translate(-50%, -50%) scale(1.1);
+                box-shadow: 0 0 60px #ff4500, 0 0 120px #ffff00;
+            }
+        }
+
+        .shape-fire .fish-core::after {
             content: '焰';
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: clamp(26px, 6vw, 48px);
+            font-size: clamp(22px, 5vw, 40px);
             font-weight: 900;
             color: #8b0000;
         }
 
-        .fish-style-ice .fish-body {
-            background: linear-gradient(145deg, #1a4a6a 0%, #0d3050 50%, #051525 100%);
-            border: 4px solid #87ceeb;
-            box-shadow: 
-                0 0 40px rgba(135, 206, 235, 0.5),
-                0 0 80px rgba(100, 149, 237, 0.3),
-                inset 0 0 60px rgba(255, 255, 255, 0.1);
+        .shape-ice .fish-shape {
+            width: 100%;
+            height: 100%;
+            position: relative;
         }
 
-        .fish-style-ice .fish-inner {
+        .shape-ice .ice-sphere {
             position: absolute;
             top: 5%;
             left: 5%;
             width: 90%;
             height: 90%;
-            border-radius: 50%;
             background: 
-                radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4) 0%, transparent 30%),
-                radial-gradient(circle at 70% 70%, rgba(200, 220, 255, 0.3) 0%, transparent 40%);
+                radial-gradient(circle at 30% 30%, 
+                    rgba(255, 255, 255, 0.9) 0%, 
+                    rgba(200, 230, 255, 0.7) 20%, 
+                    rgba(135, 206, 235, 0.5) 50%, 
+                    rgba(65, 105, 225, 0.6) 80%, 
+                    rgba(0, 50, 100, 0.8) 100%
+                );
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            border: 3px solid rgba(135, 206, 235, 0.8);
+            box-shadow: 
+                0 0 50px rgba(135, 206, 235, 0.6),
+                0 0 100px rgba(65, 105, 225, 0.4),
+                inset 0 0 60px rgba(255, 255, 255, 0.6);
+            animation: iceFloat 4s ease-in-out infinite;
         }
 
-        .fish-style-ice .fish-core {
+        @keyframes iceFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg);
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+            25% {
+                border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+            }
+            50% { 
+                transform: translateY(-8px) rotate(3deg);
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+            75% {
+                border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+            }
+        }
+
+        .shape-ice .ice-cracks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .shape-ice .crack {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 10px rgba(135, 206, 235, 0.8);
+        }
+
+        .shape-ice .crack:nth-child(1) {
+            top: 20%;
+            left: 15%;
+            width: 40%;
+            height: 2px;
+            transform: rotate(-30deg);
+        }
+
+        .shape-ice .crack:nth-child(2) {
+            top: 35%;
+            right: 20%;
+            width: 35%;
+            height: 2px;
+            transform: rotate(45deg);
+        }
+
+        .shape-ice .crack:nth-child(3) {
+            bottom: 25%;
+            left: 25%;
+            width: 30%;
+            height: 2px;
+            transform: rotate(15deg);
+        }
+
+        .shape-ice .crack:nth-child(4) {
+            bottom: 40%;
+            right: 15%;
+            width: 25%;
+            height: 2px;
+            transform: rotate(-60deg);
+        }
+
+        .shape-ice .frost-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .shape-ice .frost-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            box-shadow: 0 0 10px rgba(135, 206, 235, 0.8);
+            animation: frostFloat 3s ease-in-out infinite;
+        }
+
+        .shape-ice .frost-particle:nth-child(1) {
+            top: 10%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        .shape-ice .frost-particle:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 0.5s;
+        }
+
+        .shape-ice .frost-particle:nth-child(3) {
+            bottom: 15%;
+            left: 20%;
+            animation-delay: 1s;
+        }
+
+        .shape-ice .frost-particle:nth-child(4) {
+            top: 30%;
+            right: 25%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes frostFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.8;
+            }
+            50% { 
+                transform: translateY(-15px) rotate(180deg) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .shape-ice .fish-core {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 45%;
-            height: 45%;
-            background: linear-gradient(135deg, #e6f3ff 0%, #87ceeb 50%, #4169e1 100%);
-            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-            box-shadow: 0 0 40px #87ceeb, 0 0 80px #4169e1;
-            animation: icePulse 2s ease-in-out infinite;
+            width: 32%;
+            height: 32%;
+            background: 
+                radial-gradient(circle, #fff 0%, #e6f3ff 30%, #87ceeb 60%, #4169e1 100%);
+            clip-path: polygon(50% 0%, 55% 35%, 90% 35%, 60% 55%, 75% 90%, 50% 65%, 25% 90%, 40% 55%, 10% 35%, 45% 35%);
+            box-shadow: 
+                0 0 40px #87ceeb,
+                0 0 80px #4169e1,
+                0 0 120px rgba(135, 206, 235, 0.5);
+            animation: snowflakeSpin 6s linear infinite;
         }
 
-        @keyframes icePulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-            50% { transform: translate(-50%, -50%) scale(1.1) rotate(180deg); }
+        @keyframes snowflakeSpin {
+            0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.1); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
         }
 
-        .fish-style-ice .fish-core::after {
+        .shape-ice .fish-core::after {
             content: '冰';
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: clamp(26px, 6vw, 48px);
+            font-size: clamp(20px, 4.5vw, 36px);
             font-weight: 900;
             color: #002040;
-        }
-
-        @keyframes coreRotate {
-            0% { transform: translate(-50%, -50%) rotate(0deg); }
-            100% { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-
-        @keyframes corePulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -50%) scale(1.1); }
-        }
-
-        @keyframes crystalRotate {
-            0% { transform: translate(-50%, -50%) rotate(0deg); }
-            100% { transform: translate(-50%, -50%) rotate(360deg); }
         }
 
         .hit-ring {
@@ -575,18 +1131,20 @@
 
         .bottom-hint {
             position: absolute;
-            bottom: 6%;
+            bottom: 5%;
             text-align: center;
             z-index: 10;
             opacity: 0.7;
+            width: 100%;
         }
 
         .hint-text {
-            font-size: clamp(10px, 1.5vw, 14px);
+            font-size: clamp(9px, 1.3vw, 13px);
             color: #00ffff;
             text-shadow: 0 0 5px #00ffff;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             animation: hintPulse 3s ease-in-out infinite;
+            white-space: nowrap;
         }
 
         @keyframes hintPulse {
@@ -619,7 +1177,7 @@
         @keyframes screenFlicker {
             0%, 100% { opacity: 1; }
             92% { opacity: 1; }
-            93% { opacity: 0.95; }
+            93% { opacity: 0.97; }
             94% { opacity: 1; }
         }
 
@@ -665,7 +1223,10 @@
 
         @media (max-width: 768px) {
             .merit-display {
-                top: 6%;
+                top: 5%;
+            }
+            .merit-total {
+                font-size: clamp(28px, 10vw, 48px);
             }
             .fish-selector {
                 top: 20%;
@@ -675,28 +1236,53 @@
                 height: 40px;
                 font-size: 18px;
             }
+            .fish-name-container {
+                min-width: 120px;
+            }
             .fish-name {
-                min-width: 100px;
+                font-size: clamp(12px, 4vw, 18px);
+            }
+            .wooden-fish-container {
+                transform: translate(-50%, -35%);
             }
             .bottom-hint {
                 bottom: 4%;
             }
+            .hint-text {
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
             .corner-decor {
-                width: 40px;
-                height: 40px;
+                width: 35px;
+                height: 35px;
                 border-width: 1px;
             }
             .corner-decor.top-left, .corner-decor.top-right {
-                top: 10px;
+                top: 8px;
             }
             .corner-decor.bottom-left, .corner-decor.bottom-right {
-                bottom: 10px;
+                bottom: 8px;
             }
             .corner-decor.top-left, .corner-decor.bottom-left {
-                left: 10px;
+                left: 8px;
             }
             .corner-decor.top-right, .corner-decor.bottom-right {
-                right: 10px;
+                right: 8px;
+            }
+        }
+
+        @media (max-height: 600px) {
+            .merit-display {
+                top: 3%;
+            }
+            .fish-selector {
+                top: 18%;
+            }
+            .wooden-fish-container {
+                transform: translate(-50%, -30%);
+            }
+            .bottom-hint {
+                bottom: 3%;
             }
         }
     </style>
@@ -712,28 +1298,40 @@
         <div class="corner-decor bottom-right"></div>
         
         <div class="merit-display">
-            <div class="merit-label">功 德</div>
-            <div class="merit-number" id="meritNumber">0</div>
+            <div class="merit-main-label">总 功 德</div>
+            <div class="merit-total" id="meritTotal">0</div>
+            <div class="merit-current" id="meritCurrent">
+                本木鱼: <span id="currentCount">0</span>
+            </div>
         </div>
         
         <div class="fish-selector">
             <div class="nav-btn" id="prevFish">◀</div>
-            <div class="fish-name" id="fishName">赛博木鱼</div>
+            <div class="fish-name-container">
+                <div class="fish-name" id="fishName">赛博木鱼</div>
+                <div class="fish-index" id="fishIndex">1 / 6</div>
+            </div>
             <div class="nav-btn" id="nextFish">▶</div>
         </div>
         
         <div class="wooden-fish-container" id="fishContainer">
-            <div class="wooden-fish fish-style-cyber" id="woodenFish">
-                <div class="fish-body">
-                    <div class="fish-inner"></div>
-                    <div class="fish-core"></div>
+            <div class="wooden-fish shape-cyber" id="woodenFish">
+                <div class="fish-shape" id="fishShape">
+                    <div class="fish-inner-circle" id="fishInner">
+                        <div class="cyber-lines" id="specialElements">
+                            <div class="cyber-line"></div>
+                            <div class="cyber-line"></div>
+                            <div class="cyber-line"></div>
+                        </div>
+                        <div class="fish-core" id="fishCore"></div>
+                    </div>
                 </div>
                 <div class="hit-ring" id="hitRing"></div>
             </div>
         </div>
         
         <div class="bottom-hint">
-            <div class="hint-text">点击屏幕 / 按空格键 / 左右键切换木鱼</div>
+            <div class="hint-text">点击屏幕 / 按空格键敲击 | 左右键/A/D切换木鱼</div>
         </div>
     </div>
 
@@ -742,87 +1340,229 @@
             {
                 id: 'cyber',
                 name: '赛博木鱼',
-                styleClass: 'fish-style-cyber',
+                shapeClass: 'shape-cyber',
                 themeClass: 'theme-cyber',
                 particles: ['#ff00ff', '#00ffff', '#39ff14', '#ffff00'],
-                sound: { type: 'synth', freqStart: 800, freqEnd: 300, duration: 0.15, gain: 0.3 }
+                popupColor: '#ff00ff',
+                sound: { type: 'synth', freqStart: 800, freqEnd: 300, duration: 0.15, gain: 0.3 },
+                shapeTemplate: `
+                    <div class="fish-inner-circle">
+                        <div class="cyber-lines">
+                            <div class="cyber-line"></div>
+                            <div class="cyber-line"></div>
+                            <div class="cyber-line"></div>
+                        </div>
+                        <div class="fish-core"></div>
+                    </div>
+                `
             },
             {
                 id: 'traditional',
                 name: '传统木鱼',
-                styleClass: 'fish-style-traditional',
+                shapeClass: 'shape-traditional',
                 themeClass: 'theme-traditional',
                 particles: ['#d4a574', '#ffd700', '#8B4513', '#b8860b'],
-                sound: { type: 'wood', freqStart: 400, freqEnd: 150, duration: 0.2, gain: 0.25 }
+                popupColor: '#ffd700',
+                sound: { type: 'wood', freqStart: 400, freqEnd: 150, duration: 0.2, gain: 0.25 },
+                shapeTemplate: `
+                    <div class="fish-body-outer">
+                        <div class="fish-wood-grain"></div>
+                        <div class="fish-head">
+                            <div class="fish-eye left"></div>
+                            <div class="fish-eye right"></div>
+                            <div class="fish-mouth"></div>
+                        </div>
+                        <div class="fish-core"></div>
+                    </div>
+                `
             },
             {
                 id: 'neon-green',
                 name: '翠绿木鱼',
-                styleClass: 'fish-style-neon-green',
+                shapeClass: 'shape-neon-green',
                 themeClass: 'theme-neon-green',
                 particles: ['#39ff14', '#adff2f', '#00ff00', '#7fff00'],
-                sound: { type: 'nature', freqStart: 600, freqEnd: 200, duration: 0.18, gain: 0.28 }
+                popupColor: '#39ff14',
+                sound: { type: 'nature', freqStart: 600, freqEnd: 200, duration: 0.18, gain: 0.28 },
+                shapeTemplate: `
+                    <div class="hexagon-container">
+                        <div class="hexagon-outer">
+                            <div class="hexagon-inner">
+                                <div class="energy-lines">
+                                    <div class="energy-line"></div>
+                                    <div class="energy-line"></div>
+                                    <div class="energy-line"></div>
+                                    <div class="energy-line"></div>
+                                </div>
+                                <div class="fish-core"></div>
+                            </div>
+                        </div>
+                    </div>
+                `
             },
             {
                 id: 'crystal',
                 name: '水晶木鱼',
-                styleClass: 'fish-style-crystal',
+                shapeClass: 'shape-crystal',
                 themeClass: 'theme-crystal',
                 particles: ['#00d4ff', '#87ceeb', '#e0ffff', '#4169e1'],
-                sound: { type: 'glass', freqStart: 1000, freqEnd: 500, duration: 0.25, gain: 0.2 }
+                popupColor: '#00d4ff',
+                sound: { type: 'glass', freqStart: 1000, freqEnd: 500, duration: 0.25, gain: 0.2 },
+                shapeTemplate: `
+                    <div class="crystal-outer">
+                        <div class="crystal-inner">
+                            <div class="refraction-lines">
+                                <div class="refraction-line"></div>
+                                <div class="refraction-line"></div>
+                                <div class="refraction-line"></div>
+                            </div>
+                            <div class="fish-core"></div>
+                        </div>
+                    </div>
+                `
             },
             {
                 id: 'fire',
                 name: '烈焰木鱼',
-                styleClass: 'fish-style-fire',
+                shapeClass: 'shape-fire',
                 themeClass: 'theme-fire',
                 particles: ['#ff4500', '#ff8c00', '#ffff00', '#ff6347'],
-                sound: { type: 'fire', freqStart: 500, freqEnd: 100, duration: 0.3, gain: 0.35 }
+                popupColor: '#ff4500',
+                sound: { type: 'fire', freqStart: 500, freqEnd: 100, duration: 0.3, gain: 0.35 },
+                shapeTemplate: `
+                    <div class="fire-ball">
+                        <div class="flames">
+                            <div class="flame"></div>
+                            <div class="flame"></div>
+                            <div class="flame"></div>
+                        </div>
+                        <div class="ember-container" id="emberContainer"></div>
+                        <div class="fish-core"></div>
+                    </div>
+                `
             },
             {
                 id: 'ice',
                 name: '寒冰木鱼',
-                styleClass: 'fish-style-ice',
+                shapeClass: 'shape-ice',
                 themeClass: 'theme-ice',
                 particles: ['#87ceeb', '#4169e1', '#e6f3ff', '#b0e0e6'],
-                sound: { type: 'ice', freqStart: 1200, freqEnd: 600, duration: 0.22, gain: 0.22 }
+                popupColor: '#87ceeb',
+                sound: { type: 'ice', freqStart: 1200, freqEnd: 600, duration: 0.22, gain: 0.22 },
+                shapeTemplate: `
+                    <div class="ice-sphere">
+                        <div class="ice-cracks">
+                            <div class="crack"></div>
+                            <div class="crack"></div>
+                            <div class="crack"></div>
+                            <div class="crack"></div>
+                        </div>
+                        <div class="frost-particles">
+                            <div class="frost-particle"></div>
+                            <div class="frost-particle"></div>
+                            <div class="frost-particle"></div>
+                            <div class="frost-particle"></div>
+                        </div>
+                        <div class="fish-core"></div>
+                    </div>
+                `
             }
         ];
 
         const state = {
-            merit: 0,
+            totalMerit: 0,
+            fishCounts: {},
             isHitting: false,
             currentFishIndex: 0
         };
 
+        fishTypes.forEach(fish => {
+            state.fishCounts[fish.id] = 0;
+        });
+
         const elements = {
             container: document.getElementById('container'),
-            meritNumber: document.getElementById('meritNumber'),
+            meritTotal: document.getElementById('meritTotal'),
+            meritCurrent: document.getElementById('meritCurrent'),
+            currentCount: document.getElementById('currentCount'),
             woodenFish: document.getElementById('woodenFish'),
+            fishShape: document.getElementById('fishShape'),
             hitRing: document.getElementById('hitRing'),
             fishContainer: document.getElementById('fishContainer'),
             prevFish: document.getElementById('prevFish'),
             nextFish: document.getElementById('nextFish'),
-            fishName: document.getElementById('fishName')
+            fishName: document.getElementById('fishName'),
+            fishIndex: document.getElementById('fishIndex')
         };
+
+        let emberInterval = null;
 
         function getCurrentFish() {
             return fishTypes[state.currentFishIndex];
+        }
+
+        function createEmbers() {
+            const emberContainer = document.getElementById('emberContainer');
+            if (!emberContainer) return;
+            
+            if (emberInterval) {
+                clearInterval(emberInterval);
+                emberInterval = null;
+            }
+
+            emberInterval = setInterval(() => {
+                if (getCurrentFish().id !== 'fire') {
+                    clearInterval(emberInterval);
+                    emberInterval = null;
+                    return;
+                }
+                
+                const ember = document.createElement('div');
+                ember.className = 'ember';
+                ember.style.left = (20 + Math.random() * 60) + '%';
+                ember.style.bottom = (10 + Math.random() * 20) + '%';
+                ember.style.animationDelay = (Math.random() * 0.5) + 's';
+                ember.style.animationDuration = (1.5 + Math.random()) + 's';
+                emberContainer.appendChild(ember);
+                
+                setTimeout(() => {
+                    if (ember.parentNode) {
+                        ember.remove();
+                    }
+                }, 3000);
+            }, 300);
         }
 
         function updateFishDisplay() {
             const fish = getCurrentFish();
             
             fishTypes.forEach(f => {
-                elements.woodenFish.classList.remove(f.styleClass);
+                elements.woodenFish.classList.remove(f.shapeClass);
                 elements.container.classList.remove(f.themeClass);
             });
             
-            elements.woodenFish.classList.add(fish.styleClass);
+            elements.woodenFish.classList.add(fish.shapeClass);
             elements.container.classList.add(fish.themeClass);
+            
+            elements.fishShape.innerHTML = fish.shapeTemplate;
+            
             elements.fishName.textContent = fish.name;
+            elements.fishIndex.textContent = `${state.currentFishIndex + 1} / ${fishTypes.length}`;
+            
+            updateCountDisplay();
             
             localStorage.setItem('currentFishIndex', state.currentFishIndex.toString());
+            
+            if (fish.id === 'fire') {
+                setTimeout(createEmbers, 100);
+            }
+        }
+
+        function updateCountDisplay() {
+            const fish = getCurrentFish();
+            const count = state.fishCounts[fish.id] || 0;
+            elements.currentCount.textContent = count.toLocaleString();
+            elements.meritTotal.textContent = state.totalMerit.toLocaleString();
         }
 
         function switchFish(direction) {
@@ -834,11 +1574,24 @@
             updateFishDisplay();
         }
 
-        function loadMerit() {
-            const savedMerit = localStorage.getItem('cyberMerit');
-            if (savedMerit) {
-                state.merit = parseInt(savedMerit, 10);
-                updateMeritDisplay();
+        function loadData() {
+            const savedTotal = localStorage.getItem('cyberMeritTotal');
+            if (savedTotal) {
+                state.totalMerit = parseInt(savedTotal, 10);
+            }
+            
+            const savedCounts = localStorage.getItem('cyberFishCounts');
+            if (savedCounts) {
+                try {
+                    const parsed = JSON.parse(savedCounts);
+                    Object.keys(parsed).forEach(key => {
+                        if (state.fishCounts.hasOwnProperty(key)) {
+                            state.fishCounts[key] = parsed[key];
+                        }
+                    });
+                } catch (e) {
+                    console.error('Failed to parse fish counts:', e);
+                }
             }
             
             const savedFishIndex = localStorage.getItem('currentFishIndex');
@@ -848,30 +1601,29 @@
                     state.currentFishIndex = 0;
                 }
             }
+            
             updateFishDisplay();
+            updateCountDisplay();
         }
 
-        function saveMerit() {
-            localStorage.setItem('cyberMerit', state.merit.toString());
-        }
-
-        function updateMeritDisplay() {
-            elements.meritNumber.textContent = state.merit.toLocaleString();
+        function saveData() {
+            localStorage.setItem('cyberMeritTotal', state.totalMerit.toString());
+            localStorage.setItem('cyberFishCounts', JSON.stringify(state.fishCounts));
         }
 
         function createParticles(x, y) {
             const fish = getCurrentFish();
             const colors = fish.particles;
-            const particleCount = 12;
+            const particleCount = 15;
             
             for (let i = 0; i < particleCount; i++) {
                 const particle = document.createElement('div');
                 particle.className = 'particle';
                 
                 const angle = (i / particleCount) * Math.PI * 2;
-                const distance = 80 + Math.random() * 120;
+                const distance = 100 + Math.random() * 100;
                 const tx = Math.cos(angle) * distance;
-                const ty = Math.sin(angle) * distance - 50;
+                const ty = Math.sin(angle) * distance - 60;
                 
                 particle.style.left = x + 'px';
                 particle.style.top = y + 'px';
@@ -887,11 +1639,14 @@
         }
 
         function createMeritPopup(x, y) {
+            const fish = getCurrentFish();
             const popup = document.createElement('div');
             popup.className = 'merit-popup';
             popup.textContent = '+1';
             popup.style.left = x + 'px';
             popup.style.top = y + 'px';
+            popup.style.color = fish.popupColor;
+            popup.style.textShadow = `0 0 10px ${fish.popupColor}, 0 0 20px ${fish.popupColor}`;
             
             elements.container.appendChild(popup);
             
@@ -999,9 +1754,12 @@
             if (state.isHitting) return;
             state.isHitting = true;
             
-            state.merit += 1;
-            updateMeritDisplay();
-            saveMerit();
+            const fish = getCurrentFish();
+            state.totalMerit += 1;
+            state.fishCounts[fish.id] += 1;
+            
+            updateCountDisplay();
+            saveData();
             
             elements.woodenFish.classList.remove('active');
             void elements.woodenFish.offsetWidth;
@@ -1091,7 +1849,7 @@
         }
 
         function init() {
-            loadMerit();
+            loadData();
             initEventListeners();
         }
 
